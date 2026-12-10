@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#10251f" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>System administration · Campus</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#17231e;background:#f4f7f5;--green:#176b4d;--line:#e1e8e3;--muted:#69766f;--red:#a43b36;--paper:#fff}*{box-sizing:border-box}body{margin:0;min-height:100vh}.hidden{display:none!important}button,input{font:inherit}.shell{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.sidebar{background:#10251f;color:white;padding:22px 16px;display:flex;flex-direction:column;gap:22px}.brand{font-weight:800;display:flex;align-items:center;gap:10px}.mark{width:36px;height:36px;border-radius:12px;background:#d7efdf;color:#15553e;display:grid;place-items:center}.identity{padding:13px;border:1px solid #ffffff22;border-radius:12px;color:#c7d7ce;font-size:12px;overflow-wrap:anywhere}.identity strong{display:block;color:white;margin-bottom:4px}.nav-label{text-transform:uppercase;letter-spacing:.13em;color:#93ac9e;font-weight:700;font-size:10px;margin:0 9px 5px}.nav{display:grid;gap:4px}.nav button{background:transparent;border:0;color:#d0ddd5;text-align:left;padding:10px;border-radius:8px;cursor:pointer;font-size:13px}.nav button.active,.nav button:hover{background:#ffffff16;color:white}.sidebar-bottom{margin-top:auto}.main{min-width:0}.topbar{height:66px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}.topbar strong{font-size:14px}.content{max-width:1180px;padding:30px;margin:auto}.welcome{margin-bottom:20px}.welcome h1{font-size:28px;letter-spacing:-.04em;margin:0 0 5px}.welcome p{color:var(--muted);font-size:13px;margin:0;line-height:1.55}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}.card h2,.card h3{margin:0 0 8px;font-size:15px}.card p{color:var(--muted);font-size:12px;line-height:1.6;margin:0}.stat{font-size:25px;font-weight:800;margin:8px 0 2px}.label{font-size:11px;color:var(--muted)}.notice{margin-top:16px;padding:13px;border:1px solid #f0dfb2;background:#fff8e6;color:#72551b;border-radius:10px;font-size:12px;line-height:1.6}.status{font-size:13px;color:var(--muted);min-height:20px;margin-top:12px}.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:#10251f}.auth{width:min(100%,430px);background:white;border-radius:17px;padding:28px;box-shadow:0 20px 70px #0003}.auth h1{margin:20px 0 6px;font-size:25px;letter-spacing:-.035em}.auth p{font-size:13px;line-height:1.55;color:var(--muted)}.field{display:grid;gap:6px;margin:14px 0}.field label{font-size:12px;font-weight:700}.field input{width:100%;padding:12px;border:1px solid #d5dfd8;border-radius:9px}.btn{border:0;border-radius:9px;background:var(--green);color:white;padding:11px 15px;font-weight:750;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.btn-full{width:100%;margin-top:4px}.btn-quiet{background:#ffffff18;color:white;border:1px solid #ffffff28}.tag{border-radius:20px;padding:5px 9px;background:#e8f5ed;color:#246548;font-size:10px;font-weight:800}.empty{background:white;border:1px dashed #cbd8cf;border-radius:12px;padding:26px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}.span3{grid-column:1/-1}.toast{position:fixed;bottom:18px;right:18px;background:#10251f;color:white;border-radius:9px;padding:12px 15px;font-size:13px}.footer{font-size:11px;color:#9eb5a8;padding:8px 10px;line-height:1.5}@media(max-width:780px){.shell{grid-template-columns:1fr}.sidebar{position:fixed;z-index:2;inset:0 auto 0 0;width:250px;transform:translateX(-105%);transition:transform .2s}.sidebar.open{transform:none}.content{padding:22px 15px}.topbar{padding:0 15px}.grid{grid-template-columns:1fr 1fr}.menu{display:inline-block!important}}@media(max-width:520px){.grid{grid-template-columns:1fr}.span3{grid-column:auto}}.menu{display:none}
+  </style>
+</head>
+<body>
+  <main id="loginView" class="auth-wrap">
+    <section class="auth">
+      <div class="brand" style="color:#176b4d"><span class="mark">C</span> Campus · Protected area</div>
+      <h1>System administrator</h1>
+      <p>Sign in with the pre-provisioned administrator account. Public sign-up is disabled. Access is granted only when Supabase returns a server-assigned <code>app_metadata.role</code> of <code>superadmin</code>.</p>
+      <form id="loginForm">
+        <div class="field"><label for="email">Administrator email</label><input id="email" type="email" autocomplete="username" required /></div>
+        <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required /></div>
+        <button id="loginButton" class="btn btn-full" type="submit">Sign in securely</button>
+      </form>
+      <div id="loginStatus" class="status" role="status" aria-live="polite"></div>
+      <div class="notice">Never add an administrator password or role secret to this page or source code. Assign the super-admin role through a trusted server/admin process. Passwords shared in chat should be changed immediately.</div>
+    </section>
+  </main>
+
+  <div id="adminView" class="shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand"><span class="mark">C</span> Campus</div>
+      <div class="identity"><strong id="adminName">System administrator</strong><span id="adminEmail"></span></div>
+      <div><div class="nav-label">System controls</div><nav id="nav" class="nav"></nav></div>
+      <div class="sidebar-bottom"><button id="logout" class="btn btn-quiet" type="button">Sign out</button><div class="footer">Protected system administration · Access is role-checked</div></div>
+    </aside>
+    <section class="main">
+      <header class="topbar"><div><button id="menu" class="btn menu" type="button">Menu</button> <strong id="pageTitle">Overview</strong></div><span class="tag">SUPER ADMIN</span></header>
+      <main id="content" class="content"></main>
+    </section>
+  </div>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script type="module">
+    const SUPABASE_URL = "https://ogypmvwnqkodgfgnprgd.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_VGLuoZoRP1qUqeKZBYLpKw_sIunFTht";
+    const $ = (selector) => document.querySelector(selector);
+    const items = ["Overview", "School approvals", "Schools", "Subscriptions", "Revenue", "AI oversight", "Audit log"];
+    let session = null;
+    let active = "Overview";
+    const esc = (value="") => String(value).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    function message(target, text, isError=false) { target.textContent = text; target.style.color = isError ? "#a43b36" : ""; }
+    function viewLogin() { session = null; $("#adminView").classList.add("hidden"); $("#loginView").classList.remove("hidden"); }
+    function showAdmin(data) {
+      session = data;
+      const user = data.user || {};
+      const appMeta = user.app_metadata || {};
+      // Do not trust user_metadata: users can generally edit their own user metadata.
+      if (appMeta.role !== "superadmin") {
+        session = null;
+        localStorage.removeItem("campus_superadmin_session");
+        message($("#loginStatus"), "Access denied. This account has not been granted the system administrator role.", true);
+        return;
+      }
+      $("#loginView").classList.add("hidden");
+      $("#adminView").classList.remove("hidden");
+      $("#adminName").textContent = appMeta.full_name || user.user_metadata?.full_name || "System administrator";
+      $("#adminEmail").textContent = user.email || "";
+      render();
+    }
+    function nav() {
+      $("#nav").innerHTML = items.map((name) => `<button type="button" class="${name===active?"active":""}" data-item="${esc(name)}">${esc(name)}</button>`).join("");
+      $("#nav").querySelectorAll("button").forEach((button) => button.addEventListener("click", () => { active=button.dataset.item; render(); $("#sidebar").classList.remove("open"); }));
+    }
+    function render() {
+      nav();
+      $("#pageTitle").textContent = active;
+      const descriptions = {
+        "Overview": "System-level view of school onboarding, service health, payment activity and administrative controls.",
+        "School approvals": "Review school registration submissions, verify supporting details and approve or reject requests.",
+        "Schools": "Review registered schools, approval status and school-level activity.",
+        "Subscriptions": "Review parent subscription statuses and verified subscription payments.",
+        "Revenue": "Review revenue from confirmed payment records; do not treat pending STK requests as payments.",
+        "AI oversight": "Review assistant activity and governance controls. Avoid exposing private conversations unnecessarily.",
+        "Audit log": "Review privileged actions, role changes, school approvals and payment administration events."
+      };
+      const summary = active === "Overview" ? `<div class="grid"><article class="card"><div class="stat">—</div><div class="label">Registered schools</div></article><article class="card"><div class="stat">—</div><div class="label">Pending approvals</div></article><article class="card"><div class="stat">—</div><div class="label">Verified subscriptions</div></article><article class="card span3"><h2>${esc(active)}</h2><p>${esc(descriptions[active])}</p></article></div>` : `<div class="grid"><article class="card span3"><h2>${esc(active)}</h2><p>${esc(descriptions[active])}</p></article></div>`;
+      $("#content").innerHTML = `<div class="welcome"><h1>${esc(active === "Overview" ? "System overview" : active)}</h1><p>${esc(descriptions[active])}</p></div>${summary}<div class="notice">The protected admin page is in place, but live records and actions are not connected. Do not approve schools, suspend parents, change roles, or report revenue until authenticated server endpoints and strict database RLS policies are implemented. The browser intentionally does not query privileged tables.</div>`;
+    }
+    $("#loginForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = $("#loginButton"); button.disabled = true;
+      message($("#loginStatus"), "Signing in and checking administrator access…");
+      try {
+        const response = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+          method: "POST",
+          headers: { apikey: SUPABASE_PUBLISHABLE_KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({ email: $("#email").value.trim(), password: $("#password").value })
+        });
+        const data = await response.json();
+        if (!response.ok || !data.access_token) throw new Error(data.msg || data.message || "Sign in failed.");
+        const userResponse = await fetch(`${SUPABASE_URL}/auth/v1/user`, { headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${data.access_token}` } });
+        if (!userResponse.ok) throw new Error("Could not verify account permissions. Please try again.");
+        data.user = await userResponse.json();
+        showAdmin(data);
+        if (session) localStorage.setItem("campus_superadmin_session", JSON.stringify(data));
+      } catch (error) { message($("#loginStatus"), error instanceof Error ? error.message : "Sign in failed.", true); }
+      finally { button.disabled = false; }
+    });
+    $("#logout").addEventListener("click", async () => {
+      try { if (session?.access_token) await fetch(`${SUPABASE_URL}/auth/v1/logout`, { method: "POST", headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${session.access_token}` } }); } catch { /* clear local session regardless */ }
+      localStorage.removeItem("campus_superadmin_session"); viewLogin(); message($("#loginStatus"), "You have signed out.");
+    });
+    $("#menu").addEventListener("click", () => $("#sidebar").classList.toggle("open"));
+    try {
+      const saved = JSON.parse(localStorage.getItem("campus_superadmin_session") || "null");
+      if (saved?.access_token) {
+        const response = await fetch(`${SUPABASE_URL}/auth/v1/user`, { headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${saved.access_token}` } });
+        if (response.ok) { saved.user = await response.json(); showAdmin(saved); }
+        else localStorage.removeItem("campus_superadmin_session");
+      }
+    } catch { localStorage.removeItem("campus_superadmin_session"); }
+  </script>
+</body>
+</html>
